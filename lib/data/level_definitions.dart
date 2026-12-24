@@ -2904,6 +2904,130 @@ const Map<int, LevelData> levelDefinitions = {
       ToolkitEntry(ToolType.bouncerSlash, 1),
     ],
   ),
+
+  // 114–117 combine what the first three taught. Levels now fix bouncers to
+  // the board too, and every one of these has a bouncer the dot meets from
+  // two sides. Each is TIGHT and UNIQUE by all three solvers.
+
+  // 114 — Double Take: the first bouncers a level fixes in place, and the
+  // first kit with an arrow beside them. The exit sits above the right one of
+  // two fixed slashes, but the dot meets that pair heading west, and a slash
+  // turns a westbound dot south. It has to come back at the pair from the
+  // other side. The backslash at (4,5) turns the climb west short of the
+  // mine, the slash at (5,2) turns the fall west along the floor, and the up
+  // arrow at (5,1) lifts it into the left slash, which sends it east into the
+  // right one, which turns it north to the exit. That right slash is met
+  // twice and turns the dot a different way each time.
+  //
+  // Unique: the mine leaves one cell for the first turn, and only the floor
+  // loop brings the dot back to the pair heading east.
+  114: LevelData(
+    id: 114,
+    size: 6,
+    title: 'Double Take',
+    tip: 'Some bouncers are fixed to the board. They turn the dot both ways '
+        'too, so bring it back to this pair from the other side.',
+    start: StartSpec(5, 5, Direction.up),
+    exit: Pos(0, 2),
+    destroyers: [Pos(3, 5)],
+    forcedBouncers: [
+      ForcedBouncer(4, 1, ToolType.bouncerSlash),
+      ForcedBouncer(4, 2, ToolType.bouncerSlash),
+    ],
+    toolkit: [
+      ToolkitEntry(ToolType.bouncerSlash, 1),
+      ToolkitEntry(ToolType.bouncerBackslash, 1),
+      ToolkitEntry(ToolType.arrowUp, 1),
+    ],
+  ),
+
+  // 115 — Twice Over: one of the player's own bouncers, met twice. The dot
+  // falls down column 2, and the wall at (5,3) stops any run along the floor
+  // short of the exit. The slash at (3,2) turns the fall west to the pinned
+  // arrows, which walk the dot round the corner and back east along the
+  // floor. The second slash, at (5,2), climbs it back into the first, which
+  // turns it east this time, and the backslash at (3,4) drops it into the
+  // exit.
+  //
+  // Unique: the kit has one backslash, so the turn east off column 2 has to
+  // come from a slash met from below.
+  115: LevelData(
+    id: 115,
+    size: 6,
+    title: 'Twice Over',
+    tip: 'One of your bouncers turns the dot twice: once on the way down, '
+        'once on the way back up.',
+    start: StartSpec(0, 2, Direction.down),
+    exit: Pos(5, 4),
+    walls: [Pos(5, 3)],
+    forcedArrows: [
+      ForcedArrow(3, 0, Direction.down),
+      ForcedArrow(5, 0, Direction.right),
+    ],
+    toolkit: [
+      ToolkitEntry(ToolType.bouncerSlash, 2),
+      ToolkitEntry(ToolType.bouncerBackslash, 1),
+    ],
+  ),
+
+  // 116 — So Close: the exit is two squares from the start, and a fixed
+  // slash stands between them. Met heading west, it turns the dot south, off
+  // the board; met from above, it turns it west into the exit. So the dot
+  // goes all the way round. The slash at (5,4) and the backslash at (5,3)
+  // send it back up column 3, the slash at (0,3) turns it east into the fixed
+  // backslash, and that drops it down column 4 onto the slash from above. On
+  // the way home it crosses the cell it climbed through.
+  //
+  // Unique: the wall at (5,2) stops the floor turning straight up into the
+  // exit.
+  116: LevelData(
+    id: 116,
+    size: 6,
+    title: 'So Close',
+    tip: 'The exit is right there, but the fixed bouncer turns the dot away. '
+        'Bring it back down at that bouncer.',
+    start: StartSpec(4, 5, Direction.left),
+    exit: Pos(4, 2),
+    walls: [Pos(5, 2)],
+    forcedBouncers: [
+      ForcedBouncer(0, 4, ToolType.bouncerBackslash),
+      ForcedBouncer(4, 4, ToolType.bouncerSlash),
+    ],
+    toolkit: [
+      ToolkitEntry(ToolType.bouncerSlash, 2),
+      ToolkitEntry(ToolType.bouncerBackslash, 1),
+    ],
+  ),
+
+  // 117 — Hall of Mirrors: five fixed bouncers and nothing else on the board.
+  // Two of them are met twice. The backslash at (4,1) turns the start south
+  // and later, met from above, east; the slash at (4,2) turns the dot east
+  // when it climbs into it, and north when it comes in from the west. The
+  // player's pieces close the loop: the backslash at (5,1) and the slash at
+  // (5,2) bring the dot back up under the start row, the fixed pieces carry
+  // it up column 3 and west along row 1, and the slash at (1,1) drops it
+  // down column 1. The second time through the row it climbs column 2 to the
+  // exit, crossing row 1 where it passed before.
+  117: LevelData(
+    id: 117,
+    size: 6,
+    title: 'Hall of Mirrors',
+    tip: 'Follow the dot through the fixed bouncers first. Two of them turn '
+        'it twice.',
+    start: StartSpec(4, 0, Direction.right),
+    exit: Pos(0, 3),
+    forcedBouncers: [
+      ForcedBouncer(0, 2, ToolType.bouncerSlash),
+      ForcedBouncer(1, 3, ToolType.bouncerBackslash),
+      ForcedBouncer(4, 1, ToolType.bouncerBackslash),
+      ForcedBouncer(4, 2, ToolType.bouncerSlash),
+      ForcedBouncer(4, 3, ToolType.bouncerSlash),
+    ],
+    toolkit: [
+      ToolkitEntry(ToolType.bouncerSlash, 2),
+      ToolkitEntry(ToolType.bouncerBackslash, 1),
+    ],
+  ),
 };
 
 /// Returns the definition for a level number, or null if not yet built.

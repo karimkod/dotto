@@ -127,12 +127,20 @@ void main() {
       return keys.map((k) => '$k:${m[k]!.tool.name}').join(',');
     }
 
-    for (final n in [111, 112, 113]) {
+    for (final n in [111, 112, 113, 114, 115, 116, 117]) {
       test('all agree level $n has exactly its recorded solution', () {
         final level = levelDataFor(n)!;
         final recorded = canon({
           for (final (r, c, t) in kSolutionBouncers[n]!)
             r * level.size + c: bouncer(t),
+          // 114 hands out an arrow beside its bouncers.
+          for (final (r, c, d)
+              in kSolutionArrows[n] ?? const <(int, int, Direction)>[])
+            r * level.size + c: PlacedElement(
+              type: PlacedType.arrow,
+              tool: d.arrowTool,
+              direction: d,
+            ),
         });
         expect(needsBruteSolver(level), isFalse,
             reason: 'a bouncer never changes, so the fast solver can take it');
@@ -153,6 +161,47 @@ void main() {
     test('a cell left empty stays empty for the rest of the run', () {
       expect(pathSolve(levelDataFor(112)!), hasLength(1));
     });
+  });
+
+  // The combine levels exist to make the dot meet one bouncer from two sides,
+  // so each recorded solution must actually do that: a bouncer, fixed or
+  // placed, entered on two different headings in the one run.
+  group('the combine levels (114–117)', () {
+    for (final n in [114, 115, 116, 117]) {
+      test('level $n meets a bouncer from two sides', () {
+        final level = levelDataFor(n)!;
+        final size = level.size;
+        final placed = {
+          for (final (r, c, t) in kSolutionBouncers[n]!)
+            r * size + c: bouncer(t),
+          for (final (r, c, d)
+              in kSolutionArrows[n] ?? const <(int, int, Direction)>[])
+            r * size + c: PlacedElement(
+              type: PlacedType.arrow,
+              tool: d.arrowTool,
+              direction: d,
+            ),
+        };
+        final trail = <int>[];
+        expect(simulateDetailed(level, placed, trail: trail).outcome,
+            SimOutcome.win);
+        final bouncerCells = {
+          for (final e in placed.entries)
+            if (e.value.type == PlacedType.bouncer) e.key,
+          for (final b in level.forcedBouncers) b.r * size + b.c,
+        };
+        final headings = <int, Set<(int, int)>>{};
+        var prev = level.start.r * size + level.start.c;
+        for (final k in trail) {
+          final step = (k ~/ size - prev ~/ size, k % size - prev % size);
+          if (bouncerCells.contains(k)) {
+            headings.putIfAbsent(k, () => {}).add(step);
+          }
+          prev = k;
+        }
+        expect(headings.values.any((h) => h.length >= 2), isTrue);
+      });
+    }
   });
 
   group('challenges', () {

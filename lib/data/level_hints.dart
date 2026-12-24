@@ -356,8 +356,11 @@ const kSolutionArrows = <int, List<(int, int, Direction)>>{
   // 109: the top-row west turn that starts the fall home.
   109: [(0, 7, Direction.left)],
   110: [],
-  // ----- World 8 (111–): bouncers only (below). -----
+  // ----- World 8 (111–): mostly bouncers (below). -----
   111: [], 112: [], 113: [],
+  // 114: the up arrow that lifts the floor run back into the fixed pair.
+  114: [(5, 1, Direction.up)],
+  115: [], 116: [], 117: [],
 };
 
 // Intended teleporter placements (World 5). Both ends of a pair, since the
@@ -610,6 +613,31 @@ const kSolutionBouncers = <int, List<(int, int, ToolType)>>{
   113: [
     (1, 4, ToolType.bouncerBackslash),
     (3, 4, ToolType.bouncerSlash),
+  ],
+  // 114: the turn off the climb, and the floor turn back west.
+  114: [
+    (4, 5, ToolType.bouncerBackslash),
+    (5, 2, ToolType.bouncerSlash),
+  ],
+  // 115: the slash met twice, the slash that climbs back into it, and the
+  // drop into the exit.
+  115: [
+    (3, 2, ToolType.bouncerSlash),
+    (3, 4, ToolType.bouncerBackslash),
+    (5, 2, ToolType.bouncerSlash),
+  ],
+  // 116: the floor turn, the climb up column 3, and the turn east into the
+  // fixed backslash.
+  116: [
+    (0, 3, ToolType.bouncerSlash),
+    (5, 3, ToolType.bouncerBackslash),
+    (5, 4, ToolType.bouncerSlash),
+  ],
+  // 117: back up under the start row, and the drop down column 1.
+  117: [
+    (1, 1, ToolType.bouncerSlash),
+    (5, 1, ToolType.bouncerBackslash),
+    (5, 2, ToolType.bouncerSlash),
   ],
 };
 

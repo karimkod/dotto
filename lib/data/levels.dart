@@ -17,8 +17,8 @@ final List<int> levelIds =
 /// Total number of built, playable levels:
 /// World 1 (10, ids 1–15) + World 2 (3, ids 16–20) + World 3 (21–30)
 /// + World 4 (31–50) + World 5 (51–60) + Master Trials (61–70)
-/// + World 6 (71–91) + World 7 (92–110) + World 8 (111–113).
-const int kLevelCount = 106;
+/// + World 6 (71–91) + World 7 (92–110) + World 8 (111–117).
+const int kLevelCount = 110;
 
 /// The level id at which World 2 (Static Destroyers) begins.
 const int kWorld2Start = 16;
@@ -130,7 +130,8 @@ List<Level> buildInitialLevels() {
     if (id <= 103) return Difficulty.medium; // combine mechanics (96–103)
     if (id <= 110) return Difficulty.hard; // 104–110 the burning exams
     // World 8 (111–): bouncers, teaching the new piece from scratch.
-    return Difficulty.easy; // learn the bounce (111–113)
+    if (id <= 113) return Difficulty.easy; // learn the bounce (111–113)
+    return Difficulty.medium; // combine: fixed bouncers, met twice (114–117)
   }
 
   /// The climb: the first level is open from the start, and finishing a level

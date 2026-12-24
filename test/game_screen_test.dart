@@ -314,13 +314,16 @@ void main() {
     final geo =
         GridGeometry(boardRect.width, levelDataFor(levelIds.last)!.size);
     Offset cell(int r, int c) => boardRect.topLeft + geo.center(r, c);
-    // Level 113 "Hairpin": the backslash at (1,4) drops the dot through the
-    // gap and the slash at (3,4) sends it home along row 3, so both kinds of
-    // bouncer turn the dot through the real widget.
+    // Level 117 "Hall of Mirrors": the backslash at (5,1) and the slash at
+    // (5,2) bring the dot back up under the start row, and the slash at (1,1)
+    // drops it down column 1. Both kinds of bouncer turn the dot through the
+    // real widget, and so do the ones the level fixes in place.
     await _dragArrow(
-        tester, tester.getCenter(find.text('BOUNCE \u005C')), cell(1, 4));
+        tester, tester.getCenter(find.text('BOUNCE \u005C')), cell(5, 1));
     await _dragArrow(
-        tester, tester.getCenter(find.text('BOUNCE /')), cell(3, 4));
+        tester, tester.getCenter(find.text('BOUNCE /')), cell(5, 2));
+    await _dragArrow(
+        tester, tester.getCenter(find.text('BOUNCE /')), cell(1, 1));
 
     await runToWin(tester);
 
