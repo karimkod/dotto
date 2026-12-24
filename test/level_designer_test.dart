@@ -164,6 +164,45 @@ void main() {
     }
   });
 
+  // The one-shots had a place in the kit but no counter, so they could only be
+  // brought in by loading or importing a level.
+  testWidgets('every kind of kit piece has a counter that works',
+      (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: LevelDesignerScreen()));
+    await tester.pump();
+
+    for (final label in [
+      '↑ Up', '↓ Down', '← Left', '→ Right', //
+      '1× Up', '1× Down', '1× Left', '1× Right',
+      '◯ Shield', '⏸ Pause', '◎ Warp', '/ Bounce', '\u005C Bounce',
+    ]) {
+      final counter = find
+          .ancestor(of: find.text(label), matching: find.byType(Row))
+          .first;
+      Finder within(String s) =>
+          find.descendant(of: counter, matching: find.text(s));
+      expect(within('0'), findsOneWidget, reason: label);
+      await tester.ensureVisible(within('+'));
+      await tester.pumpAndSettle();
+      await tester.tap(within('+'));
+      await tester.pump();
+      expect(within('1'), findsOneWidget, reason: label);
+    }
+
+    // And they go with the level: Play hands the whole kit to the board.
+    await tester.ensureVisible(find.text('Play'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Play'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    final kit = tester
+        .widget<GameScreen>(find.byType(GameScreen))
+        .levelOverride!
+        .toolkit;
+    expect({for (final e in kit) e.type: e.count},
+        {for (final t in ToolType.values) t: 1});
+  });
+
   testWidgets('a pinned bouncer survives the trip into the designer',
       (tester) async {
     const lvl = LevelData(

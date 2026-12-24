@@ -1366,6 +1366,10 @@ class _LevelDesignerScreenState extends State<LevelDesignerScreen> {
       (ToolType.arrowDown, '↓ Down'),
       (ToolType.arrowLeft, '← Left'),
       (ToolType.arrowRight, '→ Right'),
+      (ToolType.oneShotUp, '1× Up'), // one-shots: burn after one use
+      (ToolType.oneShotDown, '1× Down'),
+      (ToolType.oneShotLeft, '1× Left'),
+      (ToolType.oneShotRight, '1× Right'),
       (ToolType.shield, '◯ Shield'),
       (ToolType.pause, '⏸ Pause'),
       (ToolType.teleporter, '◎ Warp'), // 2 = one pair
