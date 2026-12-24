@@ -1,5 +1,6 @@
 import '../models/level.dart';
 import '../progress/progress_store.dart';
+import '../utils/dev_mode.dart';
 import 'level_definitions.dart';
 
 /// Every level in the game, by id, in the order they are played.
@@ -91,7 +92,9 @@ int completedCount(Set<int> completed) =>
 ///
 /// Progression is gated: the first level is the completed baseline, and
 /// completing a level unlocks the next one (persisted via [ProgressStore]).
-List<Level> buildInitialLevels() {
+/// With [allOpen], no level is locked.
+List<Level> buildInitialLevels({bool? allOpen}) {
+  final open = allOpen ?? allLevelsOpen;
   final completed = ProgressStore.completed();
 
   Difficulty difficultyFor(int id) {
@@ -144,7 +147,7 @@ List<Level> buildInitialLevels() {
   /// strand a player behind a level they cannot reach.
   LevelStatus statusFor(int index) {
     if (completed.contains(levelIds[index])) return LevelStatus.completed;
-    if (index == 0 || completed.contains(levelIds[index - 1])) {
+    if (open || index == 0 || completed.contains(levelIds[index - 1])) {
       return LevelStatus.unlocked;
     }
     return LevelStatus.locked;

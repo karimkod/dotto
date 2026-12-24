@@ -18,6 +18,17 @@ import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 /// designer is absent from the store binary, not hidden in it.
 const bool isDevMode = kIsWeb || kDebugMode;
 
+/// Whether every level is open, for playtesting: the web build with `debug` in
+/// its URL, as in `https://karimkod.github.io/dotto/?debug`.
+///
+/// Like the designer, it is there for anyone who knows to ask. It only opens
+/// levels: nothing is marked completed, so dropping `debug` from the URL puts
+/// the locks back where the player's own progress has them.
+final bool allLevelsOpen = kIsWeb && asksForDebug(Uri.base);
+
+/// Whether [url] has `debug` in its query, with or without a value.
+bool asksForDebug(Uri url) => url.queryParameters.containsKey('debug');
+
 /// Whether the playtest feedback box should exist.
 ///
 /// Debug builds only — stricter than [isDevMode] on purpose, so it is gone from

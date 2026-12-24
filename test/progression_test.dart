@@ -12,6 +12,7 @@ import 'package:dotto/data/level_definitions.dart';
 import 'package:dotto/data/levels.dart';
 import 'package:dotto/models/level.dart';
 import 'package:dotto/progress/progress_store.dart';
+import 'package:dotto/utils/dev_mode.dart';
 
 /// Levels taken out of the game. Their ids stay unused so that old saves keep
 /// pointing at the same boards.
@@ -35,6 +36,20 @@ void main() {
     expect(byId(levels, levelIds.last).isLocked, isTrue);
     // Nothing is completed until it has actually been won.
     expect(levels.where((l) => l.isCompleted), isEmpty);
+  });
+
+  test('debug in the URL opens every level and completes none', () {
+    ProgressStore.markCompleted(1);
+    final levels = buildInitialLevels(allOpen: true);
+    expect(levels.where((l) => l.isLocked), isEmpty);
+    expect(levels.where((l) => l.isCompleted).map((l) => l.id), [1]);
+    expect(ProgressStore.completed(), {1}, reason: 'the save is untouched');
+
+    const site = 'https://karimkod.github.io/dotto/';
+    for (final url in ['$site?debug', '$site?debug=1', '$site?debug#/']) {
+      expect(asksForDebug(Uri.parse(url)), isTrue, reason: url);
+    }
+    expect(asksForDebug(Uri.parse(site)), isFalse);
   });
 
   test('finishing a level completes it and opens exactly the next one', () {
